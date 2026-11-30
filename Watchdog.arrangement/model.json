@@ -218,7 +218,89 @@
                     "destination": "count"
                 }
             ]
+        },
+        {
+            "name": "mode100us_inst",
+            "path": "machines/Timer100us.machine",
+            "mappings": [
+                {
+                    "source": "clk",
+                    "destination": "clk"
+                },
+                {
+                    "source": "modeTimerOn100us",
+                    "destination": "timerOn"
+                },
+                {
+                    "source": "modePulse100us",
+                    "destination": "pulse"
+                }
+            ]
+        },
+        {
+            "name": "mode1ms_inst",
+            "path": "machines/Timer10.machine",
+            "mappings": [
+                {
+                    "source": "clk",
+                    "destination": "clk"
+                },
+                {
+                    "source": "modeTimerOn100us",
+                    "destination": "subtimerOn"
+                },
+                {
+                    "source": "modePulse100us",
+                    "destination": "subpulse"
+                },
+                {
+                    "source": "modeTimerOn1ms",
+                    "destination": "timerOn"
+                },
+                {
+                    "source": "modePulse1ms",
+                    "destination": "pulse"
+                }
+            ]
+        },
+        {
+            "name": "modeSelector_inst",
+            "path": "machines/ModeSelector.machine",
+            "mappings": [
+                {
+                    "source": "clk",
+                    "destination": "clk"
+                },
+                {
+                    "source": "bootFailure",
+                    "destination": "bootFailure"
+                },
+                {
+                    "source": "operationFailure",
+                    "destination": "operationFailure"
+                },
+                {
+                    "source": "modePulse1ms",
+                    "destination": "pulse1ms"
+                },
+                {
+                    "source": "bootSuccess",
+                    "destination": "bootSuccess"
+                },
+                {
+                    "source": "modeTimerOn1ms",
+                    "destination": "timerOn"
+                },
+                {
+                    "source": "powerOn",
+                    "destination": "powerOn"
+                },
+                {
+                    "source": "bootMode",
+                    "destination": "bootMode"
+                }
+            ]
         }
     ],
-    "globalVariables": "signal bootTimerOn100us: std_logic;\nsignal bootPulse100us: std_logic;\nsignal bootTimerOnms: std_logic;\nsignal bootPulsems: std_logic;\nsignal bootTimerOn10ms: std_logic;\nsignal bootPulse10ms: std_logic;\nsignal bootTimerOn100ms: std_logic;\nsignal bootPulse100ms: std_logic;\nsignal bootTimerOn1s: std_logic;\nsignal bootPulse1s: std_logic;\nsignal bootTimerOn5s: std_logic;\nsignal bootPulse5s: std_logic;\nsignal bootMode: std_logic;\nsignal operationalMode: std_logic;\nsignal bootFailure: std_logic;\nsignal bootSuccess: std_logic;"
+    "globalVariables": "signal bootTimerOn100us: std_logic;\nsignal bootPulse100us: std_logic;\nsignal bootTimerOnms: std_logic;\nsignal bootPulsems: std_logic;\nsignal bootTimerOn10ms: std_logic;\nsignal bootPulse10ms: std_logic;\nsignal bootTimerOn100ms: std_logic;\nsignal bootPulse100ms: std_logic;\nsignal bootTimerOn1s: std_logic;\nsignal bootPulse1s: std_logic;\nsignal bootTimerOn5s: std_logic;\nsignal bootPulse5s: std_logic;\nsignal bootMode: std_logic;\nsignal operationalMode: std_logic;\nsignal bootFailure: std_logic;\nsignal bootSuccess: std_logic;\nsignal operationFailure: std_logic;\nsignal modeTimerOn100us: std_logic;\nsignal modePulse100us: std_logic;\nsignal modeTimerOn1ms: std_logic;\nsignal modePulse1ms: std_logic;"
 }
