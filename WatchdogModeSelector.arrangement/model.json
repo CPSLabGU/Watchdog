@@ -1,0 +1,94 @@
+{
+    "clocks": [
+        {
+            "name": "clk",
+            "frequency": "5 MHz"
+        }
+    ],
+    "externalVariables": "bootFailure: in std_logic;\nbootSuccess: in std_logic;\noperationFailure: in std_logic;\npowerOn: out std_logic;\nbootMode: out std_logic;\noperationalMode: out std_logic;",
+    "machines": [
+        {
+            "name": "mode100us_inst",
+            "path": "machines/Timer100us.machine",
+            "mappings": [
+                {
+                    "source": "clk",
+                    "destination": "clk"
+                },
+                {
+                    "source": "modeTimerOn100us",
+                    "destination": "timerOn"
+                },
+                {
+                    "source": "modePulse100us",
+                    "destination": "pulse"
+                }
+            ]
+        },
+        {
+            "name": "mode1ms_inst",
+            "path": "machines/Timer10.machine",
+            "mappings": [
+                {
+                    "source": "clk",
+                    "destination": "clk"
+                },
+                {
+                    "source": "modeTimerOn100us",
+                    "destination": "subtimerOn"
+                },
+                {
+                    "source": "modePulse100us",
+                    "destination": "subpulse"
+                },
+                {
+                    "source": "modeTimerOn1ms",
+                    "destination": "timerOn"
+                },
+                {
+                    "source": "modePulse1ms",
+                    "destination": "pulse"
+                }
+            ]
+        },
+        {
+            "name": "modeSelector_inst",
+            "path": "machines/ModeSelector.machine",
+            "mappings": [
+                {
+                    "source": "clk",
+                    "destination": "clk"
+                },
+                {
+                    "source": "bootFailure",
+                    "destination": "bootFailure"
+                },
+                {
+                    "source": "operationFailure",
+                    "destination": "operationFailure"
+                },
+                {
+                    "source": "modePulse1ms",
+                    "destination": "pulse1ms"
+                },
+                {
+                    "source": "bootSuccess",
+                    "destination": "bootSuccess"
+                },
+                {
+                    "source": "modeTimerOn1ms",
+                    "destination": "timerOn"
+                },
+                {
+                    "source": "powerOn",
+                    "destination": "powerOn"
+                },
+                {
+                    "source": "bootMode",
+                    "destination": "bootMode"
+                }
+            ]
+        }
+    ],
+    "globalVariables": "signal modeTimerOn100us: std_logic;\nsignal modePulse100us: std_logic;\nsignal modeTimerOn1ms: std_logic;\nsignal modePulse1ms: std_logic;"
+}
